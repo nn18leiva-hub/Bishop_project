@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>School Parent Portal</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; margin: 0; background: #f4f7f6; }
+        .sidebar { width: 250px; background: #2c3e50; color: white; height: 100vh; padding: 20px; }
+        .sidebar h2 { margin-top: 0; }
+        .sidebar ul { list-style: none; padding: 0; }
+        .sidebar ul li { padding: 10px; cursor: pointer; border-bottom: 1px solid #34495e; }
+        .sidebar ul li:hover { background: #34495e; }
+        .main-content { flex: 1; padding: 40px; }
+        .tab { display: none; }
+        .tab.active { display: block; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background: #ekekek; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { padding: 10px 15px; background: #3498db; color: white; border: none; cursor: pointer; }
+        button:hover { background: #2980b9; }
+        .btn-ready { background: #2ecc71; }
+        .btn-processing { background: #f1c40f; color: black; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Dashboard</h2>
+        <ul>
+            <li onclick="showTab('students')">My Students</li>
+            <li onclick="showTab('request-doc')">Request Document</li>
+            <li onclick="showTab('history')">Request History</li>
+            <li onclick="showTab('admin')">Admin Panel</li>
+        </ul>
+    </div>
+    
+    <div class="main-content">
+        <div id="students" class="tab active">
+            <h2>My Students</h2>
+            <p>Student #12 (Placeholder for future feature)</p>
+            <p>Student #5 (Placeholder for future feature)</p>
+        </div>
+
+        <div id="request-doc" class="tab">
+            <h2>Request a School Document</h2>
+            <form id="new-request-form">
+                <div class="form-group">
+                    <label>Student ID</label>
+                    <input type="number" id="student_id" required value="12">
+                </div>
+                <div class="form-group">
+                    <label>Document Type</label>
+                    <select id="document_type_id" required>
+                        <option value="1">Absence Justification</option>
+                        <option value="2">Enrollment Letter</option>
+                        <option value="3">Transcript</option>
+                        <option value="4">General School Letter</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Message / Reason</label>
+                    <textarea id="message" rows="4" required></textarea>
+                </div>
+                <button type="submit">Submit Request</button>
+            </form>
+            <p id="request-feedback" style="color: green; display: none;">Request submitted successfully!</p>
+        </div>
+
+        <div id="history" class="tab">
+            <h2>My Request History</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Document Type</th>
+                        <th>Status</th>
+                        <th>Date Requested</th>
+                    </tr>
+                </thead>
+                <tbody id="history-tbody">
+                    <!-- Loaded dynamically -->
+                </tbody>
+            </table>
+        </div>
+
+        <div id="admin" class="tab">
+            <h2>Admin Document Requests Panel</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Student ID</th>
+                        <th>Document Type</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-tbody">
+                    <!-- Loaded dynamically -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
